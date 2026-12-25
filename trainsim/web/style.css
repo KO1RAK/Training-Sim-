@@ -1,0 +1,31 @@
+:root{--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e0e0e0;--axis:#c2c2c2;--accent:#1b64be;--series:#257de0;--field:#fff;
+--good:#006c10;--warn:#8a5a00;--bad:#b92a2b;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a6a6a6;--line:#303030;--axis:#474747;--accent:#6aabf1;--series:#338ced;--field:#101010;--good:#53c556;--warn:#fbb315;--bad:#ff8586}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;padding:.6rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+h1{font-size:1.05rem;margin:0}h2{font-size:1rem;margin:0 0 .6rem}h3{font-size:.95rem;margin:0}
+nav{display:flex;gap:.25rem}nav a{padding:.4rem .8rem;border-radius:6px;color:var(--ink2);text-decoration:none}nav a[aria-current]{color:var(--ink);background:var(--line);font-weight:600}
+#busy{margin-left:auto;color:var(--ink2)}
+main{padding:1rem;max-width:1500px;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin-bottom:1rem}.bar .gap{flex:1}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:1rem;min-width:0}.sticky{position:sticky;top:1rem}@media(max-width:1000px){.sticky{position:static}}
+button,input,select{font:inherit;color:inherit;background:var(--field);border:1px solid var(--axis);border-radius:6px;padding:.35rem .6rem;min-width:0}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--ink2)}button:disabled{opacity:.5;cursor:default}
+button.main{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}button.small{padding:.15rem .5rem;font-size:.85rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+label{display:inline-flex;flex-direction:column;gap:.15rem;font-size:.82rem;color:var(--ink2)}label>*{color:var(--ink);font-size:.92rem}label.check{flex-direction:row;align-items:center;gap:.4rem}
+input[type=number]{width:5.6rem}.fields{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-bottom:.6rem}
+canvas.view{width:100%;aspect-ratio:16/10;display:block;border-radius:6px;touch-action:none;cursor:grab}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th{font-weight:500;color:var(--ink2);text-align:left;white-space:nowrap}th,td{padding:.3rem .5rem;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.edit td{padding:.2rem .15rem;border:0}.edit th{padding:.2rem .15rem}.edit input[type=number]{width:4.6rem}.edit input[type=text]{width:6.5rem}.edit select{max-width:11rem}
+.OK{color:var(--good)}.TIGHT{color:var(--warn)}.TOO{color:var(--bad)}.TIGHT,.TOO{font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.6rem 0}.stats div{display:flex;flex-direction:column}.stats span{font-size:.8rem;color:var(--ink2)}.stats b{font-size:1.15rem;font-weight:600}
+.note{color:var(--ink2);margin:.4rem 0;font-size:.9rem}.error{color:var(--bad);margin:.5rem 0}
+details{border-top:1px solid var(--line);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:.6rem 1rem;border-radius:8px;max-width:90vw;z-index:9}
+.chart{position:relative}.chart svg{width:100%;display:block}.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:.3rem .5rem;font-size:.82rem;white-space:nowrap}
+#map{width:100%;aspect-ratio:1;display:block;border:1px solid var(--line);border-radius:6px;touch-action:none;background:var(--field)}
+pre{white-space:pre-wrap;font-size:.8rem;max-height:12rem;overflow:auto}dialog{border:1px solid var(--axis);border-radius:10px;background:var(--surface);color:var(--ink);max-width:26rem}dialog::backdrop{background:#0008}
+.joint{border-left:3px solid var(--line);padding-left:.8rem;margin:.8rem 0}.joint input[type=text]{width:8rem}.fields .gap{flex:1}

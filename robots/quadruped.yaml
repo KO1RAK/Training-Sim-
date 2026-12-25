@@ -1,0 +1,37 @@
+# Example four-legged robot, about knee height. Lengths in metres, masses in kg,
+# angles in degrees. Copy this file to make your own robot.
+#
+# Each limb is a chain of joints from the torso outwards. For each joint:
+#   motor   a name from parts/motors.yaml          <-- assign your parts here
+#   count   optional, motors driving this joint together (default 1)
+#   gear    optional, extra reduction after the motor (default 1): 2 = double
+#           torque at half speed
+#   axis    roll (sideways swing), pitch (forward/back swing) or yaw (twist)
+#   range   [min, max] travel        stand   angle when standing
+#   link    the piece after the joint: length, direction (down/out/forward),
+#           mass (frame only; the motor is added for you) and radius
+# Pitch: positive swings a hanging leg backwards. Mirrored limbs make a left and
+# a right copy; write the LEFT side (positive y is left).
+
+torso:
+  size: [0.38, 0.14, 0.10]
+  mass: 1.8
+  parts:
+    - {part: battery_6s_5000mah, at: [0, 0, 0]}
+    - {part: jetson_orin_nano, at: [0.08, 0, 0.03]}
+    - {part: imu, at: [0, 0, 0.03]}
+
+limbs:
+  front_leg: &leg
+    attach: [0.19, 0.07, 0]
+    mirror: true
+    gait_phase: [0.0, 0.5]        # when left, right lift during a step cycle (0-1)
+    joints:
+      - {name: hip_roll,  axis: roll,  range: [-45, 45],  stand: 0,   motor: unitree_go_m8010_6, link: {length: 0.08, direction: out,  mass: 0.12, radius: 0.02}}
+      - {name: hip_pitch, axis: pitch, range: [-40, 130], stand: 45,  motor: unitree_go_m8010_6, link: {length: 0.20, direction: down, mass: 0.25, radius: 0.018}}
+      - {name: knee,      axis: pitch, range: [-150, -30], stand: -90, motor: unitree_go_m8010_6, link: {length: 0.20, direction: down, mass: 0.12, radius: 0.012}}
+    end: {type: ball_foot, radius: 0.022, mass: 0.04}
+  back_leg:
+    <<: *leg
+    attach: [-0.19, 0.07, 0]
+    gait_phase: [0.5, 0.0]

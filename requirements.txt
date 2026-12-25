@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+mujoco>=3.2
+gymnasium
+stable-baselines3>=2.4
+pyyaml
+imageio
+imageio-ffmpeg
+pytest

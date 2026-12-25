@@ -1,0 +1,10 @@
+# Things that add weight but don't move: batteries, computers, sensors.
+#   mass  kg        size  [length, width, height] in metres
+# Example values. Weigh your own parts if you can.
+
+battery_2s_2200mah:   {mass: 0.120, size: [0.10, 0.034, 0.017]}
+battery_6s_5000mah:   {mass: 0.750, size: [0.15, 0.045, 0.050]}
+raspberry_pi_5:       {mass: 0.050, size: [0.085, 0.056, 0.020]}
+jetson_orin_nano:     {mass: 0.180, size: [0.10, 0.079, 0.021]}
+imu:                  {mass: 0.005, size: [0.02, 0.02, 0.005]}
+servo_driver_board:   {mass: 0.020, size: [0.062, 0.025, 0.010]}

@@ -1,0 +1,22 @@
+# Your motor list. Add one entry per motor model, then use its name in robots/*.yaml.
+#
+#   mass               kg, whole motor including its gearbox
+#   peak_torque        Nm at the output shaft (stall torque for servos)
+#   continuous_torque  Nm it can hold without overheating. If the datasheet doesn't
+#                      say, use about 1/3 of the peak.
+#   max_speed          rad/s at the output with no load (rpm x 0.105;
+#                      for servos, 1.047 / seconds-per-60-degrees)
+#   size               optional [diameter, thickness] in metres, only for drawing
+#   rotor_inertia      optional, kg m^2 felt at the output (motor inertia x gear ratio^2)
+#
+# THE NUMBERS BELOW ARE APPROXIMATE STARTING VALUES. Check them against the
+# datasheet for your exact model and voltage before you trust a result.
+# To convert kg-cm to Nm, multiply by 0.098.
+
+mg996r:                {mass: 0.055, peak_torque: 1.0,  continuous_torque: 0.35, max_speed: 7.0,  size: [0.030, 0.040]}
+ds3218:                {mass: 0.060, peak_torque: 1.9,  continuous_torque: 0.65, max_speed: 7.0,  size: [0.030, 0.040]}
+dynamixel_xl430_w250:  {mass: 0.057, peak_torque: 1.4,  continuous_torque: 0.45, max_speed: 6.0,  size: [0.032, 0.034]}
+dynamixel_xm430_w350:  {mass: 0.082, peak_torque: 4.1,  continuous_torque: 1.3,  max_speed: 4.8,  size: [0.032, 0.034]}
+cubemars_ak70_10:      {mass: 0.521, peak_torque: 24.0, continuous_torque: 8.3,  max_speed: 38.0, size: [0.089, 0.050]}
+cubemars_ak80_9:       {mass: 0.485, peak_torque: 18.0, continuous_torque: 9.0,  max_speed: 45.0, size: [0.098, 0.039]}
+unitree_go_m8010_6:    {mass: 0.530, peak_torque: 23.7, continuous_torque: 8.0,  max_speed: 30.0, size: [0.097, 0.042]}

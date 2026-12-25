@@ -1,0 +1,8 @@
+# Obstacles and points to reach, in metres. The robot starts at 0, 0 facing +x;
+# +y is to its left. Points are visited in order.
+obstacles:
+  - {type: box, at: [2.0, 0.0], size: [0.3, 1.6, 0.5], turn: 0}
+  - {type: cylinder, at: [3.4, 1.0], size: [0.5, 0.8]}
+points:
+  - [3.2, 0.0]
+  - [4.0, 2.0]

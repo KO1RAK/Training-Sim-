@@ -1,0 +1,20 @@
+# Two legs, no arms. See quadruped.yaml for what every field means.
+torso:
+  size: [0.16, 0.20, 0.20]
+  mass: 1.5
+  parts:
+    - {part: battery_6s_5000mah, at: [0, 0, 0]}
+    - {part: jetson_orin_nano, at: [0, 0, 0.06]}
+    - {part: imu, at: [0, 0, 0]}
+
+limbs:
+  leg:
+    attach: [0, 0.09, -0.12]
+    mirror: true
+    gait_phase: [0.0, 0.5]
+    joints:
+      - {name: hip_roll,    axis: roll,  range: [-20, 35],  stand: 0,   motor: cubemars_ak70_10, link: {length: 0.05, direction: down, mass: 0.10, radius: 0.02}}
+      - {name: hip_pitch,   axis: pitch, range: [-90, 45],  stand: -20, motor: cubemars_ak70_10, link: {length: 0.24, direction: down, mass: 0.30, radius: 0.025}}
+      - {name: knee,        axis: pitch, range: [0, 130],   stand: 40,  motor: cubemars_ak70_10, link: {length: 0.24, direction: down, mass: 0.25, radius: 0.02}}
+      - {name: ankle_pitch, axis: pitch, range: [-50, 40],  stand: -20, motor: cubemars_ak80_9,  link: {length: 0.03, direction: down, mass: 0.05, radius: 0.015}}
+    end: {type: flat_foot, size: [0.18, 0.08, 0.02], forward: 0.03, mass: 0.12}

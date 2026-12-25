@@ -1,0 +1,25 @@
+# Small desk-size four-legged robot with hobby servos.
+# See quadruped.yaml for what every field means.
+torso:
+  size: [0.20, 0.09, 0.05]
+  mass: 0.25
+  parts:
+    - {part: battery_2s_2200mah, at: [0, 0, 0]}
+    - {part: raspberry_pi_5, at: [0.03, 0, 0.015]}
+    - {part: servo_driver_board, at: [-0.05, 0, 0.015]}
+    - {part: imu, at: [0, 0, 0.015]}
+
+limbs:
+  front_leg: &leg
+    attach: [0.09, 0.045, 0]
+    mirror: true
+    gait_phase: [0.0, 0.5]
+    joints:
+      - {name: hip_roll,  axis: roll,  range: [-40, 40],  stand: 0,   motor: ds3218, link: {length: 0.04, direction: out,  mass: 0.02, radius: 0.010}}
+      - {name: hip_pitch, axis: pitch, range: [-40, 120], stand: 45,  motor: ds3218, link: {length: 0.10, direction: down, mass: 0.03, radius: 0.009}}
+      - {name: knee,      axis: pitch, range: [-140, -30], stand: -90, motor: ds3218, link: {length: 0.10, direction: down, mass: 0.02, radius: 0.007}}
+    end: {type: ball_foot, radius: 0.012, mass: 0.008}
+  back_leg:
+    <<: *leg
+    attach: [-0.09, 0.045, 0]
+    gait_phase: [0.5, 0.0]

@@ -1,0 +1,30 @@
+# Two legs and two arms, roughly child size. See quadruped.yaml for what every
+# field means. Hands are plain rubber balls: they can push things, not grip them.
+torso:
+  size: [0.16, 0.24, 0.34]
+  mass: 2.5
+  parts:
+    - {part: battery_6s_5000mah, at: [0, 0, -0.08]}
+    - {part: jetson_orin_nano, at: [0, 0, 0.08]}
+    - {part: imu, at: [0, 0, 0]}
+
+limbs:
+  leg:
+    attach: [0, 0.09, -0.19]
+    mirror: true
+    gait_phase: [0.0, 0.5]
+    joints:
+      - {name: hip_roll,    axis: roll,  range: [-20, 35],  stand: 0,   motor: cubemars_ak70_10, link: {length: 0.05, direction: down, mass: 0.10, radius: 0.02}}
+      - {name: hip_pitch,   axis: pitch, range: [-100, 45], stand: -20, motor: cubemars_ak70_10, gear: 1.5, link: {length: 0.26, direction: down, mass: 0.35, radius: 0.028}}
+      - {name: knee,        axis: pitch, range: [0, 130],   stand: 40,  motor: cubemars_ak70_10, gear: 1.5, link: {length: 0.26, direction: down, mass: 0.30, radius: 0.022}}
+      - {name: ankle_pitch, axis: pitch, range: [-50, 40],  stand: -20, motor: cubemars_ak70_10, link: {length: 0.02, direction: down, mass: 0.05, radius: 0.015}}
+      - {name: ankle_roll,  axis: roll,  range: [-25, 25],  stand: 0,   motor: dynamixel_xm430_w350, count: 2, link: {length: 0.02, direction: down, mass: 0.05, radius: 0.015}}
+    end: {type: flat_foot, size: [0.20, 0.09, 0.02], forward: 0.03, mass: 0.12}
+  arm:
+    attach: [0, 0.15, 0.13]
+    mirror: true
+    joints:
+      - {name: shoulder_pitch, axis: pitch, range: [-170, 60], stand: 0,   motor: dynamixel_xm430_w350, link: {length: 0.04, direction: out,  mass: 0.05, radius: 0.018}}
+      - {name: shoulder_roll,  axis: roll,  range: [-10, 120], stand: 8,   motor: dynamixel_xm430_w350, link: {length: 0.18, direction: down, mass: 0.12, radius: 0.018}}
+      - {name: elbow,          axis: pitch, range: [-130, 0],  stand: -30, motor: dynamixel_xm430_w350, link: {length: 0.17, direction: down, mass: 0.10, radius: 0.016}}
+    end: {type: hand, radius: 0.03, mass: 0.05}
